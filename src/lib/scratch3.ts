@@ -1,8 +1,9 @@
 // scratch 3 data
 
 export const rawUrl = "https://raw.githubusercontent.com/";
-export const repo = "scratchfoundation/scratch-gui";
-export const pagesBranch = "gh-pages";
+export const repo = "scratchfoundation/scratch-editor";
+export const pagesBranch = "develop";
+export const guiPath = "packages/scratch-gui";
 
 export const PAT_KEY = "githubpat";
 // fetch but it uses your personal access token if available
