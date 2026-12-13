@@ -1,6 +1,6 @@
 <script lang="ts">
 	import {onMount, onDestroy} from "svelte";
-	import {repo, pagesBranch, PAT_KEY, ghFetch} from "#lib/scratch3.ts";
+	import {repo, pagesBranch, PAT_KEY, ghFetch, guiPath} from "#lib/scratch3.ts";
 
 	interface Props {
 		file: string;
@@ -47,7 +47,7 @@
 		_page = page;
 
 		const res = await ghFetch(
-			`https://api.github.com/repos/${repo}/commits?sha=${pagesBranch}&page=${page}`
+         `https://api.github.com/repos/${repo}/commits?sha=${pagesBranch}&path=${guiPath}&page=${page}`
 		);
 		if (!res.ok) throw await getError(res);
 
@@ -61,8 +61,8 @@
 		const branches: string[] = [];
 
 		const res = await ghFetch(
-			`https://api.github.com/repos/${repo}/contents/?ref=${commit}`
-		);
+         `https://api.github.com/repos/${repo}/contents/${guiPath}?ref=${commit}`
+        );
 		if (!res.ok) throw await getError(res);
 		const json = await res.json();
 
